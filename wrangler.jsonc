@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+
+  // WICHTIG: Muss exakt dem Namen des bestehenden Workers in Cloudflare
+  // entsprechen. Steht im Dashboard unter Settings, und ist der erste Teil der
+  // Adresse <name>.<subdomain>.workers.dev. Bei einem Tippfehler legt
+  // `wrangler deploy` stillschweigend einen zweiten, leeren Worker an.
+  "name": "prodbylznhomepage",
+
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-08-01",
+
+  "assets": {
+    // Das Ergebnis von `npm run build`.
+    "directory": "./dist",
+    // Ohne diese Bindung könnte der Worker die gebauten Dateien nicht
+    // ausliefern und jede normale Seite liefe ins Leere.
+    "binding": "ASSETS",
+    // Die Seite ist ein Einzelseiten-Layout: unbekannte Adressen sollen die
+    // Startseite zeigen, nicht eine nackte 404.
+    "not_found_handling": "single-page-application"
+  },
+
+  // Ohne das würde /api/… von der Asset-Auslieferung abgefangen und als
+  // "nicht gefunden" behandelt, bevor der Worker überhaupt gefragt wird.
+  // Alle anderen Adressen gehen weiterhin direkt an die statischen Dateien,
+  // der Worker kostet dort also keine Laufzeit.
+  "run_worker_first": ["/api/*"],
+
+  "observability": {
+    "enabled": true
+  }
+}

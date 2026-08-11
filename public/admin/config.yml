@@ -29,7 +29,8 @@ collections:
         format: json
         description: >
           Cover, Titel und Player holt die Seite automatisch von Spotify.
-          Du brauchst nur den Songlink einzufuegen.
+          Du brauchst nur den Songlink einzufuegen. Ausfuehrliche Anleitung
+          unter /admin/hilfe.html oder ueber den Knopf unten rechts.
         fields:
           - name: works
             label: Songs
