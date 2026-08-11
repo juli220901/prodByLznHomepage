@@ -7,8 +7,7 @@
 
 backend:
   name: github
-  # ANPASSEN: dein GitHub-Nutzername und der Repository-Name.
-  repo: DEIN-GITHUB-NAME/prodByLznHomepage
+  repo: juli220901/prodByLznHomepage
   branch: main
   # Ohne base_url meldet man sich mit einem persoenlichen Zugriffstoken an
   # ("Sign In with Token"). Fuer den bequemeren Login per GitHub-Button hier

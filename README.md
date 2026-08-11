@@ -45,9 +45,6 @@ Browser und schreibt Änderungen als Commit nach `src/data/works.json`; Cloudfla
 baut daraufhin neu. Kein Server, keine Datenbank, jede Änderung in der
 Git-Historie.
 
-**Vor dem ersten Einsatz** in `config.yml` das Feld `repo` auf den echten
-GitHub-Pfad setzen.
-
 Der Login läuft zunächst über ein persönliches Zugriffstoken („Sign In with
 Token"), das kein zusätzliches Hosting braucht. Komfortabler ist der Login per
 GitHub-Button: dafür den Worker
