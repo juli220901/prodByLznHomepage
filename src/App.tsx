@@ -11,12 +11,15 @@ import { Faq } from './components/Faq'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import { PlayerBar } from './components/PlayerBar'
+import { Impressum, Datenschutz, legalRoutes } from './components/Legal'
 import { useAudio } from './hooks/useAudio'
+import { useHashRoute } from './hooks/useHashRoute'
 import type { Work } from './data/works'
 
 export default function App() {
   const [activeWork, setActiveWork] = useState<Work | null>(null)
   const audio = useAudio()
+  const legalPage = useHashRoute(legalRoutes)
 
   const handlePlay = (work: Work) => {
     // Erneuter Klick auf den laufenden Song: pausieren statt neu starten.
@@ -35,6 +38,18 @@ export default function App() {
   const handleClose = () => {
     audio.stop()
     setActiveWork(null)
+  }
+
+  // Rechtsseiten ersetzen die Startseite komplett — ohne Navigation und ohne
+  // Player, damit nichts vom Text ablenkt und die Pflichtangaben ohne Umwege
+  // erreichbar sind.
+  if (legalPage) {
+    return (
+      <>
+        {legalPage === 'impressum' ? <Impressum /> : <Datenschutz />}
+        <Footer />
+      </>
+    )
   }
 
   return (

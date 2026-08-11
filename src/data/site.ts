@@ -31,6 +31,44 @@ export const site = {
     { label: 'Spotify', href: 'https://open.spotify.com/artist/2aH9QmfljToZSIeyDllUVH' },
   ],
 
+  /**
+   * Angaben für Impressum und Datenschutzerklärung.
+   *
+   * ALLE Felder mit [eckigen Klammern] müssen vor dem Livegang durch echte
+   * Angaben ersetzt werden — ein Impressum mit Platzhaltern ist rechtlich
+   * dasselbe wie gar kein Impressum.
+   *
+   * Pflicht ist die ladungsfähige Anschrift: ein Postfach genügt nicht, es
+   * muss die Adresse sein, unter der Dani tatsächlich erreichbar ist. Wer das
+   * aus Datenschutzgründen scheut, kann eine ladungsfähige Geschäftsadresse
+   * mieten — die private Wohnadresse wegzulassen ist keine Option.
+   */
+  legal: {
+    /** Voller bürgerlicher Name, nicht der Künstlername. */
+    operator: '[Vorname Nachname]',
+    street: '[Straße und Hausnummer]',
+    city: '[PLZ Ort]',
+    country: 'Deutschland',
+    /** Für Rückfragen von Behörden und Betroffenen — darf dieselbe wie oben sein. */
+    contactEmail: '[kontakt@deine-domain.de]',
+    /** Leer lassen blendet die Zeile aus. Telefonnummer ist nicht zwingend. */
+    phone: '' as string,
+    /**
+     * Umsatzsteuer-Identifikationsnummer nach § 27a UStG.
+     * Nur eintragen, falls vorhanden — als Kleinunternehmer nach § 19 UStG
+     * gibt es keine, dann bleibt das Feld leer und die Zeile verschwindet.
+     */
+    vatId: '' as string,
+    /**
+     * Verantwortlich nach § 18 Abs. 2 MStV. Nur nötig, wenn die Seite
+     * journalistisch-redaktionelle Inhalte hat (Blog, Magazin). Für eine
+     * reine Leistungsseite kann das leer bleiben.
+     */
+    contentResponsible: '' as string,
+    /** Stand der Datenschutzerklärung, erscheint am Ende der Seite. */
+    privacyUpdated: '[Monat JJJJ]',
+  },
+
   /** <-- ANPASSEN: echte Zahlen eintragen, sonst diese Sektion löschen. */
   stats: [
     { value: '10+', label: 'Releases veröffentlicht' },

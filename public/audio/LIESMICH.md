@@ -1,43 +1,51 @@
 # Hörproben
 
-Hier kommen die eigenen Audio-Schnipsel rein. **Ohne sie braucht der Besucher
-zwei Klicks, um einen Song zu starten** — mit ihnen genau einen.
+Hier liegen die Audio-Ausschnitte, mit denen ein Song **mit einem einzigen
+Klick** auf die Karte startet.
 
-## Warum das so ist
+## Warum es diese Dateien braucht
 
 Browser verbieten es, ein fremdes `<iframe>` per JavaScript zu starten. Ein
 Klick auf unserer Seite überträgt die sogenannte User-Geste nicht in das
-Spotify-iframe. Beim Spotify-Player muss der Besucher deshalb unten in der
+Spotify-iframe. Beim Spotify-Player müsste der Besucher deshalb unten in der
 Leiste ein zweites Mal auf Play drücken. Das ist keine Einstellungssache,
 sondern eine Sicherheitsregel von Chrome, Safari und Firefox.
 
-Eine eigene Datei liegt dagegen auf unserer Domain und darf sofort losspielen.
+Eine Datei auf unserer eigenen Domain darf dagegen sofort losspielen.
 
-## So fügst du eine Hörprobe hinzu
+## Aktueller Stand
 
-1. Aus dem fertigen Master einen Ausschnitt von 20–30 Sekunden exportieren
-   (am besten der Refrain), als **MP3, 192 kbps**.
-2. Datei hier ablegen, z.B. `augen-rot.mp3`. Dateinamen klein und ohne
-   Umlaute/Leerzeichen.
-3. In `src/data/works.ts` beim passenden Song die Zeile eintragen:
+Die vorhandenen MP3s wurden automatisch von Spotify geholt:
 
-   ```ts
-   {
-     url: 'https://open.spotify.com/track/3pd1AedflPdHFoqOntVBDx',
-     audio: '/audio/augen-rot.mp3',
-     title: 'Augen Rot',
-     ...
-   }
-   ```
+```
+npm run sync-previews
+```
 
-Fertig. Der Song startet dann sofort beim Klick auf die Karte, mit eigenem
-Fortschrittsbalken. Der Knopf „Ganzer Song auf Spotify" bleibt daneben stehen.
+Das Skript liest `src/data/works.json`, holt zu jedem Song den Ausschnitt aus
+dem Spotify-Embed, legt ihn hier ab und trägt den Pfad ein. Vorhandene Dateien
+werden nicht überschrieben (mit `--force` doch).
 
-Songs ohne `audio`-Zeile funktionieren weiterhin über den Spotify-Player —
-nur eben mit dem zusätzlichen Klick.
+Nach einem neuen Song in der Referenzliste einfach noch einmal ausführen.
+
+## Empfehlung: durch eigene Exporte ersetzen
+
+Spotifys Vorschau ist auf **96 kbps** heruntergerechnet und teils nur 15–25
+Sekunden lang. Für ein Mixing- und Mastering-Portfolio ist das eigentlich zu
+wenig — ausgerechnet die Klangqualität ist ja das Verkaufsargument.
+
+Besser, sobald du dazu kommst:
+
+1. Aus dem fertigen Master 20–30 Sekunden exportieren (am besten der Refrain),
+   als **MP3, 192 kbps**.
+2. Die Datei hier ablegen und dabei **denselben Dateinamen** verwenden, z.B.
+   `augen-rot.mp3`. Dann muss in `works.json` nichts geändert werden.
+
+Alternativ geht das auch über die Oberfläche unter `/admin` beim jeweiligen
+Song im Feld „Hörprobe".
 
 ## Rechtliches
 
 Es sind deine eigenen Masterrechte, daher unproblematisch. Bei Features mit
-anderen Künstlern oder Label-Releases vorher kurz abklären, ob du den
-Ausschnitt selbst hosten darfst.
+anderen Künstlern oder Label-Releases kurz abklären, ob du den Ausschnitt
+selbst hosten darfst — bei `Sag mir wann (ft. Dima.Wav)` und ähnlichen Tracks
+also einmal nachfragen.

@@ -1,8 +1,21 @@
 @import 'tailwindcss';
 
+/**
+ * Schriften liegen im eigenen Build, nicht bei Google.
+ *
+ * Über fonts.googleapis.com ginge die IP jedes Besuchers an Google — dafür
+ * bräuchte es eine Einwilligung (vgl. LG München I, 3 O 17493/20). Lokal
+ * eingebunden entfällt das Thema, und die Seite lädt schneller, weil kein
+ * fremder Server mehr im kritischen Pfad hängt.
+ */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    'Space Grotesk Variable', 'Space Grotesk', 'Inter Variable', ui-sans-serif, system-ui,
+    sans-serif;
 
   /* Neutrals — warm-tinted near-black, so the accent never looks pasted on */
   --color-ink-950: #08090b;

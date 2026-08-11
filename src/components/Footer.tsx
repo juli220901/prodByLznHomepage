@@ -37,13 +37,11 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {site.name}. Alle Rechte vorbehalten.
           </p>
-          {/* TODO(Lezzeno): In Deutschland/Österreich sind Impressum und
-              Datenschutzerklärung für geschäftliche Seiten Pflicht. */}
           <p className="flex gap-5">
-            <a href="#" className="transition-colors hover:text-ink-300">
+            <a href="#impressum" className="transition-colors hover:text-ink-300">
               Impressum
             </a>
-            <a href="#" className="transition-colors hover:text-ink-300">
+            <a href="#datenschutz" className="transition-colors hover:text-ink-300">
               Datenschutz
             </a>
           </p>
