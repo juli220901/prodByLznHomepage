@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Lokaler Zustand von `wrangler dev` (Cache, Miniflare-Datenbanken)
+.wrangler
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
