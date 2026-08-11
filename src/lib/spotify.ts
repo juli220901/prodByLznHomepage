@@ -1,11 +1,17 @@
 /**
- * Spotify-Anbindung ohne API-Key und ohne Backend.
+ * Spotify-Anbindung ohne API-Key.
  *
- * Spotify stellt einen offenen oEmbed-Endpoint bereit (CORS: *), der zu jeder
- * öffentlichen Track-/Album-/Playlist-URL den Titel und das Cover liefert.
- * Für die Wiedergabe nutzen wir den offiziellen Embed-Player als iframe —
- * damit ist die Vorschau lizenzrechtlich sauber und Streams zählen für den
- * Künstler.
+ * Titel und Cover kommen aus Spotifys offenem oEmbed-Endpoint, allerdings
+ * nicht direkt: Der Browser fragt unseren eigenen Worker (siehe worker/index.ts),
+ * der wiederum bei Spotify anfragt. Sonst ginge die IP-Adresse jedes Besuchers
+ * schon beim Seitenaufbau an Spotify — ohne dass er etwas angeklickt hätte,
+ * und damit ohne Einwilligung.
+ *
+ * Für die Wiedergabe nutzen wir den offiziellen Embed-Player als iframe. Der
+ * lädt bewusst erst, wenn jemand wirklich auf Play drückt; ist für den Song
+ * eine eigene Hörprobe hinterlegt, entsteht überhaupt keine Verbindung zu
+ * Spotify. So ist die Vorschau lizenzrechtlich sauber und Streams zählen für
+ * den Künstler.
  */
 
 export type SpotifyMeta = {
@@ -19,7 +25,8 @@ export type SpotifyRef = {
   id: string
 }
 
-const OEMBED = 'https://open.spotify.com/oembed?url='
+/** Eigener Endpunkt statt open.spotify.com — siehe Kommentar oben. */
+const META_ENDPOINT = '/api/spotify/meta'
 
 /** Akzeptiert offene URLs, intl-Varianten (`/intl-de/`) und `spotify:track:…`-URIs. */
 export function parseSpotifyUrl(input: string): SpotifyRef | null {
@@ -82,13 +89,16 @@ export function fetchSpotifyMeta(url: string): Promise<SpotifyMeta | null> {
     return settled
   }
 
-  const request = fetch(OEMBED + encodeURIComponent(canonicalUrl(ref)))
+  const query = new URLSearchParams({ type: ref.type, id: ref.id })
+  const request = fetch(`${META_ENDPOINT}?${query}`)
     .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
-    .then((json: { title?: string; thumbnail_url?: string; iframe_url?: string }) => {
+    .then((json: { title?: string; thumbnail?: string; embedUrl?: string }) => {
       const meta: SpotifyMeta = {
         title: json.title ?? '',
-        thumbnail: json.thumbnail_url ?? '',
-        embedUrl: json.iframe_url ?? embedUrl(ref),
+        // Zeigt auf /api/spotify/cover, nicht auf i.scdn.co — das Bild holt
+        // ebenfalls der Worker.
+        thumbnail: json.thumbnail ?? '',
+        embedUrl: json.embedUrl ?? embedUrl(ref),
       }
       writeCache(key, meta)
       return meta

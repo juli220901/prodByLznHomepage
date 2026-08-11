@@ -229,21 +229,29 @@ export function Datenschutz() {
       </section>
 
       <section>
-        <h2>4. Musikwiedergabe über Spotify</h2>
+        <h2>4. Musikwiedergabe und Spotify</h2>
         <p>
-          Um Songtitel und Coverbilder anzuzeigen, ruft diese Website beim Laden Informationen von
-          Servern der Spotify AB, Regeringsgatan 19, 111 53 Stockholm, Schweden, ab. Dabei wird Ihre
-          IP-Adresse an Spotify übermittelt. Starten Sie zusätzlich die Wiedergabe eines Songs, wird
-          der offizielle Spotify-Player als eingebetteter Rahmen geladen; Spotify kann in diesem
-          Fall weitere Daten verarbeiten und Cookies setzen, insbesondere wenn Sie zeitgleich in
-          Ihrem Spotify-Konto angemeldet sind. Eine Datenübermittlung in die USA ist dabei nicht
-          ausgeschlossen.
+          Songtitel und Coverbilder unserer Referenzen stammen von Spotify, werden aber{' '}
+          <strong className="font-semibold text-ink-100">nicht direkt von Ihrem Browser</strong>{' '}
+          abgerufen: Die Anfrage stellt unser eigener Server, der die Daten zwischenspeichert und an
+          Sie ausliefert. Beim bloßen Aufruf dieser Website entsteht deshalb keine Verbindung
+          zwischen Ihrem Gerät und Spotify, und es wird keine IP-Adresse dorthin übermittelt. Auch
+          die Hörproben liegen auf unserem eigenen Server.
         </p>
         <p>
-          Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in der
-          ansprechenden Präsentation unserer Referenzen. Auf den Umfang der Datenverarbeitung durch
-          Spotify haben wir keinen Einfluss. Einzelheiten entnehmen Sie der Datenschutzerklärung von
-          Spotify: <a href="https://www.spotify.com/de/legal/privacy-policy/" target="_blank" rel="noreferrer">
+          Eine Verbindung zu Spotify entsteht ausschließlich dann, wenn Sie einen Song anklicken,
+          für den keine eigene Hörprobe hinterlegt ist. In diesem Fall wird der offizielle Player
+          der Spotify AB, Regeringsgatan 19, 111 53 Stockholm, Schweden, als eingebetteter Rahmen
+          nachgeladen. Spotify erhält dann Ihre IP-Adresse, kann Cookies setzen und weitere Daten
+          verarbeiten, insbesondere wenn Sie gleichzeitig in Ihrem Spotify-Konto angemeldet sind;
+          eine Übermittlung in die USA ist dabei nicht ausgeschlossen. Da dies erst auf Ihre
+          ausdrückliche Handlung hin geschieht, stützen wir die Verarbeitung auf Art. 6 Abs. 1 lit.
+          a DSGVO.
+        </p>
+        <p>
+          Auf den Umfang der Datenverarbeitung durch Spotify haben wir keinen Einfluss. Einzelheiten
+          entnehmen Sie der Datenschutzerklärung von Spotify:{' '}
+          <a href="https://www.spotify.com/de/legal/privacy-policy/" target="_blank" rel="noreferrer">
             spotify.com/de/legal/privacy-policy
           </a>
           .

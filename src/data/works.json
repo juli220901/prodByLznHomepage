@@ -27,6 +27,7 @@
       "audio": "/audio/halb-4.mp3"
     },
     {
+<<<<<<< HEAD
       "url": "https://open.spotify.com/track/1gqaFD1IFNFBzSaptn3Ff0",
       "title": "Sag mir wann",
       "artist": "Lezzeno",
@@ -35,11 +36,17 @@
       "audio": "/audio/sag-mir-wann.mp3"
     },
     {
+=======
+>>>>>>> origin/main
       "url": "https://open.spotify.com/track/0sqxOdjU91bDUIxNW55uE7",
       "title": "Du musst verstehen",
       "artist": "Lezzeno",
       "role": "Mix & Master",
+<<<<<<< HEAD
       "audio": "/audio/du-musst-verstehen.mp3"
+=======
+      "year": null
+>>>>>>> origin/main
     },
     {
       "url": "https://open.spotify.com/track/4uiQk93lTrl3qba3AOXbjx",
@@ -78,7 +85,20 @@
       "title": "Weit entfernt",
       "artist": "Lezzeno",
       "role": "Mix & Master",
+<<<<<<< HEAD
       "audio": "/audio/weit-entfernt.mp3"
+=======
+      "year": null
+    },
+    {
+      "url": "https://open.spotify.com/intl-de/track/1gqaFD1IFNFBzSaptn3Ff0?si=152cb806c01b426f",
+      "title": "Sag mir Wann?",
+      "artist": "Lezzeno",
+      "role": "Mix & Master",
+      "year": null,
+      "featured": false,
+      "audio": ""
+>>>>>>> origin/main
     }
   ]
 }

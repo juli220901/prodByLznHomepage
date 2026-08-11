@@ -18,14 +18,13 @@
     "binding": "ASSETS",
     // Die Seite ist ein Einzelseiten-Layout: unbekannte Adressen sollen die
     // Startseite zeigen, nicht eine nackte 404.
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    // Ohne das würde /api/… von der Asset-Auslieferung abgefangen und als
+    // "nicht gefunden" behandelt, bevor der Worker überhaupt gefragt wird.
+    // Alle anderen Adressen gehen weiterhin direkt an die statischen Dateien,
+    // der Worker kostet dort also keine Laufzeit.
+    "run_worker_first": ["/api/*"]
   },
-
-  // Ohne das würde /api/… von der Asset-Auslieferung abgefangen und als
-  // "nicht gefunden" behandelt, bevor der Worker überhaupt gefragt wird.
-  // Alle anderen Adressen gehen weiterhin direkt an die statischen Dateien,
-  // der Worker kostet dort also keine Laufzeit.
-  "run_worker_first": ["/api/*"],
 
   "observability": {
     "enabled": true

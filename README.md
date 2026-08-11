@@ -6,10 +6,29 @@ Spotify, siehe [`src/lib/spotify.ts`](src/lib/spotify.ts).
 
 ```bash
 npm install
-npm run dev      # Entwicklung
+npm run dev      # Entwicklung (Port 5173)
+npm run dev:api  # Worker fuer /api parallel dazu (Port 8787)
 npm run build    # Produktion -> dist/
 npm run lint
 ```
+
+Ohne `dev:api` laeuft die Seite lokal normal, die Karten bleiben aber ohne
+Cover — der Vite-Dev-Server kennt keine Worker, und `/api` wird per Proxy an
+Port 8787 durchgereicht.
+
+## Spotify-Proxy
+
+[`worker/index.ts`](worker/index.ts) holt Titel und Cover serverseitig bei
+Spotify ab, statt den Browser direkt dorthin zu schicken. Beim Seitenaufruf
+fliesst so keine Besucher-IP zu Spotify — nur wer wirklich auf einen Song ohne
+eigene Hoerprobe klickt, laedt den Spotify-Player nach. Beides ist in der
+Datenschutzerklaerung so beschrieben; wer den Proxy entfernt, muss den
+Abschnitt 4 dort anpassen.
+
+Der Cover-Endpunkt akzeptiert ausschliesslich Adressen auf `*.scdn.co` und
+`*.spotifycdn.com`, damit er nicht als offener Bildproxy missbraucht werden
+kann. Die Konfiguration steht in [`wrangler.jsonc`](wrangler.jsonc) — der Wert
+von `name` muss exakt dem bestehenden Worker in Cloudflare entsprechen.
 
 ## Inhalte
 

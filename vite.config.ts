@@ -31,4 +31,14 @@ function adminVerzeichnisAusliefern(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), adminVerzeichnisAusliefern()],
+
+  server: {
+    proxy: {
+      // Der Vite-Dev-Server kennt keine Worker. Damit Cover und Titel auch
+      // lokal erscheinen, muss parallel `npm run dev:api` laufen — das startet
+      // den Worker unter Port 8787. Ohne ihn bleiben die Karten ohne Cover,
+      // die Seite funktioniert davon abgesehen normal weiter.
+      '/api': 'http://localhost:8787',
+    },
+  },
 })
