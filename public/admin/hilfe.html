@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Anleitung — Referenzen pflegen</title>
+    <style>
+      :root {
+        --bg: #08090b;
+        --panel: #111318;
+        --line: rgba(255, 255, 255, 0.1);
+        --text: #e7e9ee;
+        --muted: #a8afba;
+        --dim: #6b7280;
+        --flame: #ff5c1a;
+        --flame-soft: rgba(255, 92, 26, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 56px 20px 100px;
+      }
+
+      header {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 28px;
+        margin-bottom: 40px;
+      }
+
+      .eyebrow {
+        color: var(--flame);
+        font-size: 11px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        margin: 0 0 10px;
+      }
+
+      h1 {
+        font-size: clamp(1.9rem, 5vw, 2.6rem);
+        line-height: 1.1;
+        margin: 0 0 12px;
+        letter-spacing: -0.02em;
+      }
+
+      h2 {
+        font-size: 1.3rem;
+        margin: 48px 0 14px;
+        letter-spacing: -0.01em;
+        scroll-margin-top: 20px;
+      }
+
+      h2 .num {
+        color: var(--flame);
+        font-variant-numeric: tabular-nums;
+        margin-right: 10px;
+      }
+
+      h3 {
+        font-size: 1rem;
+        margin: 28px 0 8px;
+      }
+
+      p,
+      li {
+        color: var(--muted);
+      }
+
+      strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      a {
+        color: var(--flame);
+      }
+
+      code {
+        background: rgba(255, 255, 255, 0.07);
+        border-radius: 5px;
+        padding: 2px 6px;
+        font-size: 0.88em;
+        color: var(--text);
+      }
+
+      ol,
+      ul {
+        padding-left: 22px;
+      }
+
+      li {
+        margin: 8px 0;
+      }
+
+      .toc {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px 24px;
+      }
+
+      .toc ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px 24px;
+        margin: 20px 0;
+      }
+
+      .note {
+        border-left: 3px solid var(--flame);
+        background: var(--flame-soft);
+        border-radius: 0 12px 12px 0;
+        padding: 16px 20px;
+        margin: 20px 0;
+      }
+
+      .note p:last-child,
+      .card p:last-child {
+        margin-bottom: 0;
+      }
+
+      .note p:first-child,
+      .card p:first-child {
+        margin-top: 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 18px 0;
+        font-size: 0.94rem;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 12px 10px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+
+      th {
+        color: var(--text);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      td:first-child {
+        color: var(--text);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      td {
+        color: var(--muted);
+      }
+
+      .btn {
+        display: inline-block;
+        background: var(--flame);
+        color: #fff;
+        text-decoration: none;
+        padding: 13px 24px;
+        border-radius: 999px;
+        font-weight: 600;
+        margin-top: 8px;
+      }
+
+      footer {
+        margin-top: 64px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        color: var(--dim);
+        font-size: 0.87rem;
+      }
+
+      @media (max-width: 560px) {
+        table,
+        tbody,
+        tr,
+        td,
+        th {
+          display: block;
+        }
+        thead {
+          display: none;
+        }
+        tr {
+          border-bottom: 1px solid var(--line);
+          padding: 10px 0;
+        }
+        td {
+          border: 0;
+          padding: 3px 0;
+        }
+        td:first-child {
+          color: var(--flame);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">Redaktion</p>
+        <h1>So pflegst du deine Referenzen</h1>
+        <p>
+          Kurze Anleitung für den Admin-Bereich. Nichts hier kann die Seite kaputt machen — jede
+          Änderung ist ein Eintrag in der Versionsgeschichte und lässt sich zurückdrehen.
+        </p>
+        <a class="btn" href="/admin/">Zurück zur Redaktion</a>
+      </header>
+
+      <nav class="toc">
+        <strong>Inhalt</strong>
+        <ul>
+          <li><a href="#login">Anmelden</a></li>
+          <li><a href="#song">Song hinzufügen</a></li>
+          <li><a href="#felder">Was die einzelnen Felder tun</a></li>
+          <li><a href="#hoerprobe">Hörproben hochladen</a></li>
+          <li><a href="#live">Wann ist die Änderung online?</a></li>
+          <li><a href="#grenzen">Was hier <em>nicht</em> geht</a></li>
+          <li><a href="#klemmt">Wenn etwas klemmt</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="login"><span class="num">01</span>Anmelden</h2>
+      <p>
+        Der Admin-Bereich liegt unter <code>/admin</code>. Angemeldet wird sich über GitHub — dort
+        liegt die Seite. Es gibt keine zweite Zugangsdatenverwaltung und keine Datenbank: Wenn du
+        speicherst, schreibt das System die Änderung direkt ins Projekt.
+      </p>
+      <p>
+        Das heißt auch: Wer Zugriff auf das GitHub-Konto hat, kann die Seite bearbeiten. Behandle
+        das Passwort entsprechend und aktiviere dort die Zwei-Faktor-Anmeldung.
+      </p>
+
+      <h2 id="song"><span class="num">02</span>Song hinzufügen</h2>
+      <ol>
+        <li>Links auf <strong>Referenzen → Songs</strong>.</li>
+        <li>Unten in der Liste auf <strong>Add Song</strong> / <strong>Hinzufügen</strong>.</li>
+        <li>
+          In Spotify beim gewünschten Song auf die drei Punkte →
+          <strong>Teilen → Songlink kopieren</strong>, und den Link in das Feld
+          <strong>Spotify-Link</strong> einfügen.
+        </li>
+        <li>Titel und Künstler eintragen, bei <strong>Deine Arbeit daran</strong> auswählen.</li>
+        <li>Oben auf <strong>Speichern</strong> bzw. <strong>Publish</strong>.</li>
+      </ol>
+
+      <div class="note">
+        <p>
+          <strong>Cover und Songtitel musst du nicht pflegen.</strong> Die holt die Seite bei jedem
+          Aufruf automatisch von Spotify — es reicht wirklich der Link. Die Felder Titel und
+          Künstler sind nur die Rückfallebene, falls Spotify mal nicht antwortet.
+        </p>
+      </div>
+
+      <h2 id="felder"><span class="num">03</span>Was die einzelnen Felder tun</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Feld</th>
+            <th>Bedeutung</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Spotify-Link</td>
+            <td>
+              Das einzige Pflichtfeld, das wirklich zählt. Steuert Cover, Titel und den Player.
+              Alben und Playlists funktionieren auch — dann gibt es allerdings keine Hörprobe.
+            </td>
+          </tr>
+          <tr>
+            <td>Titel</td>
+            <td>Nur sichtbar, wenn Spotify gerade nicht erreichbar ist.</td>
+          </tr>
+          <tr>
+            <td>Künstler</td>
+            <td>Steht klein unter dem Songtitel auf der Karte.</td>
+          </tr>
+          <tr>
+            <td>Deine Arbeit daran</td>
+            <td>
+              Erscheint als Aufkleber auf dem Cover und erzeugt die Filterknöpfe über den
+              Referenzen. Nutzt du nur „Mix &amp; Master“, blenden sich die Filter automatisch aus.
+            </td>
+          </tr>
+          <tr>
+            <td>Jahr</td>
+            <td>Optional. Steht rechts neben dem Titel. Leer lassen blendet es aus.</td>
+          </tr>
+          <tr>
+            <td>Hervorheben</td>
+            <td>
+              Zeigt den Song doppelt so groß im Raster. Am besten bei höchstens zwei Songs
+              aktivieren, sonst geht die Wirkung verloren.
+            </td>
+          </tr>
+          <tr>
+            <td>Hörprobe</td>
+            <td>Siehe nächster Abschnitt.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="hoerprobe"><span class="num">04</span>Hörproben hochladen</h2>
+      <p>
+        Ja — im Feld <strong>Hörprobe (MP3)</strong> kannst du direkt eine Datei hochladen. Sie
+        landet automatisch im richtigen Ordner, du musst keinen Pfad eintippen.
+      </p>
+
+      <h3>Du musst aber nicht</h3>
+      <p>
+        Lässt du das Feld leer, holt sich die Seite beim nächsten Bauen automatisch den
+        30-Sekunden-Ausschnitt, den Spotify für seinen Player bereitstellt. Ein neuer Song
+        funktioniert also sofort, ohne dass du irgendetwas hochlädst.
+      </p>
+
+      <h3>Warum es die Datei überhaupt braucht</h3>
+      <p>
+        Browser verbieten es, einen fremden Player per Klick von außen zu starten. Ohne eigene
+        Datei müsste der Besucher unten in der Leiste ein zweites Mal auf Play drücken. Mit Datei
+        startet der Song sofort beim ersten Klick auf das Cover.
+      </p>
+
+      <div class="note">
+        <p>
+          <strong>Empfehlung für dich als Mastering-Engineer:</strong> Spotifys Ausschnitte sind auf
+          96 kbps heruntergerechnet. Ausgerechnet bei dir ist Klangqualität das Verkaufsargument —
+          lade deshalb nach und nach eigene Ausschnitte hoch: 20–30 Sekunden aus dem fertigen
+          Master, <strong>MP3 mit 192 kbps</strong>, am besten der Refrain. Eine hochgeladene Datei
+          wird nie automatisch überschrieben.
+        </p>
+      </div>
+
+      <h2 id="live"><span class="num">05</span>Wann ist die Änderung online?</h2>
+      <p>
+        Nach dem Speichern baut sich die Seite selbst neu. Das dauert in der Regel
+        <strong>ein bis zwei Minuten</strong>. Lade die Seite danach mit
+        <code>Strg</code>/<code>Cmd</code> + <code>Shift</code> + <code>R</code> neu, sonst zeigt
+        dein Browser womöglich noch die alte Fassung aus dem Zwischenspeicher.
+      </p>
+
+      <h2 id="grenzen"><span class="num">06</span>Was hier <em>nicht</em> geht</h2>
+      <p>
+        Der Admin-Bereich ist bewusst auf die Referenzen beschränkt — das ist der Teil, der sich
+        ständig ändert. Alles andere steht in der Datei <code>src/data/site.ts</code> im Projekt:
+      </p>
+      <ul>
+        <li>Preise und Leistungspakete</li>
+        <li>E-Mail-Adresse, Standort, Social-Media-Links</li>
+        <li>Texte zu Ablauf, Über mich und FAQ</li>
+        <li>Kundenstimmen</li>
+        <li>Angaben für Impressum und Datenschutz</li>
+      </ul>
+      <p>
+        Wenn du davon regelmäßig etwas änderst, sag Bescheid — dann wandert es ebenfalls in den
+        Admin-Bereich.
+      </p>
+
+      <h2 id="klemmt"><span class="num">07</span>Wenn etwas klemmt</h2>
+
+      <h3>Kein Cover auf der Karte</h3>
+      <p>
+        Fast immer ein falscher Link. Es muss ein <em>Songlink</em> sein und mit
+        <code>https://open.spotify.com/</code> anfangen. Ein Link aus der Adresszeile der
+        Spotify-App funktioniert nicht immer — nimm den Weg über „Teilen“.
+      </p>
+
+      <h3>Song startet erst nach zwei Klicks</h3>
+      <p>
+        Dann hat er noch keine Hörprobe. Entweder eine Datei hochladen oder abwarten: Beim nächsten
+        automatischen Bauen holt sich die Seite den Ausschnitt selbst.
+      </p>
+
+      <h3>Karte ist leer oder fehlt</h3>
+      <p>
+        Songs ohne Spotify-Link werden absichtlich ausgeblendet, damit ein halb angelegter Eintrag
+        keine leere Kachel erzeugt. Link nachtragen, dann erscheint sie.
+      </p>
+
+      <h3>Etwas ist versehentlich gelöscht</h3>
+      <p>
+        Nichts geht verloren. Jede Speicherung ist ein Eintrag in der Versionsgeschichte auf GitHub
+        und lässt sich einzeln zurückdrehen.
+      </p>
+
+      <footer>
+        Diese Anleitung liegt unter <code>public/admin/hilfe.html</code> und ist über den
+        Hilfe-Knopf unten rechts in der Redaktion erreichbar.
+      </footer>
+    </div>
+  </body>
+</html>

@@ -6,8 +6,59 @@
     <!-- Nicht in Suchmaschinen auftauchen lassen — das hier ist die Redaktion, keine Seite für Besucher. -->
     <meta name="robots" content="noindex" />
     <title>Referenzen pflegen</title>
+    <style>
+      /* Hilfe-Knopf, der über der CMS-Oberfläche schwebt. */
+      #hilfe-knopf {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 2147483647;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border-radius: 999px;
+        background: #ff5c1a;
+        color: #fff;
+        font: 600 14px/1 ui-sans-serif, system-ui, -apple-system, sans-serif;
+        text-decoration: none;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+        transition: transform 0.15s ease;
+      }
+      #hilfe-knopf:hover {
+        transform: scale(1.05);
+      }
+      @media print {
+        #hilfe-knopf {
+          display: none;
+        }
+      }
+    </style>
   </head>
   <body>
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+
+    <script>
+      /**
+       * Sveltia CMS kennt Decaps `registerAdditionalLink` nicht, es lässt sich
+       * also kein Eintrag in die Seitenleiste hängen. Der Knopf wird deshalb an
+       * <html> gehängt statt an <body> — das CMS baut nur den Body um und
+       * würde ihn dort sonst beim Rendern wieder entfernen.
+       */
+      ;(function () {
+        function knopfSetzen() {
+          if (document.getElementById('hilfe-knopf')) return
+          var a = document.createElement('a')
+          a.id = 'hilfe-knopf'
+          a.href = '/admin/hilfe.html'
+          a.textContent = '? Anleitung'
+          document.documentElement.appendChild(a)
+        }
+
+        knopfSetzen()
+        // Falls das CMS beim Aufbau doch einmal aufräumt: erneut setzen.
+        new MutationObserver(knopfSetzen).observe(document.documentElement, { childList: true })
+      })()
+    </script>
   </body>
 </html>

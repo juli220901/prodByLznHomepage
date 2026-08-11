@@ -14,9 +14,6 @@
 import { ArrowLeft } from 'lucide-react'
 import { site } from '../data/site'
 
-export const legalRoutes = ['impressum', 'datenschutz'] as const
-export type LegalRoute = (typeof legalRoutes)[number]
-
 /** Noch nicht ausgefüllte Felder erkennt man an den eckigen Klammern. */
 const isPlaceholder = (value: string) => value.includes('[')
 

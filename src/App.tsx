@@ -11,9 +11,10 @@ import { Faq } from './components/Faq'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import { PlayerBar } from './components/PlayerBar'
-import { Impressum, Datenschutz, legalRoutes } from './components/Legal'
+import { Impressum, Datenschutz } from './components/Legal'
 import { useAudio } from './hooks/useAudio'
 import { useHashRoute } from './hooks/useHashRoute'
+import { legalRoutes } from './data/routes'
 import type { Work } from './data/works'
 
 export default function App() {
