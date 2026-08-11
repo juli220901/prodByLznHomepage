@@ -1,0 +1,74 @@
+{
+  "works": [
+    {
+      "url": "https://open.spotify.com/track/3pd1AedflPdHFoqOntVBDx",
+      "title": "Augen Rot",
+      "artist": "Lezzeno",
+      "role": "Mix & Master",
+      "year": 2026,
+      "featured": true
+    },
+    {
+      "url": "https://open.spotify.com/track/2N0B3RD6dyVfi9JWIwpPvc",
+      "title": "Sommertraum",
+      "artist": "Lezzeno",
+      "role": "Mix & Master",
+      "year": 2024,
+      "featured": true
+    },
+    {
+      "url": "https://open.spotify.com/track/6ZGJNWtxjfxXH4GbrpZUt5",
+      "title": "Halb 4",
+      "artist": "Lezzeno",
+      "role": "Mix & Master",
+      "year": 2026
+    },
+    {
+      "url": "https://open.spotify.com/track/1gqaFD1IFNFBzSaptn3Ff0",
+      "title": "Sag mir wann",
+      "artist": "Lezzeno",
+      "role": "Mix & Master",
+      "year": 2026
+    },
+    {
+      "url": "https://open.spotify.com/track/0sqxOdjU91bDUIxNW55uE7",
+      "title": "Du musst verstehen",
+      "artist": "Lezzeno",
+      "role": "Mix & Master"
+    },
+    {
+      "url": "https://open.spotify.com/track/4uiQk93lTrl3qba3AOXbjx",
+      "title": "Gestern",
+      "artist": "Lezzeno",
+      "role": "Mix & Master",
+      "year": 2026
+    },
+    {
+      "url": "https://open.spotify.com/track/4Exf1XV5EHilo8a6urMqCf",
+      "title": "Away",
+      "artist": "Lezzeno",
+      "role": "Mix & Master",
+      "year": 2026
+    },
+    {
+      "url": "https://open.spotify.com/track/1bo5Kk6eiL7nq6ISYl4zFt",
+      "title": "Ballon d'Or Freestyle",
+      "artist": "Lezzeno",
+      "role": "Mix & Master",
+      "year": 2026
+    },
+    {
+      "url": "https://open.spotify.com/track/71eY5UDKwEGUrp5VVVPncW",
+      "title": "Dreiländereck",
+      "artist": "Lezzeno",
+      "role": "Mix & Master",
+      "year": 2025
+    },
+    {
+      "url": "https://open.spotify.com/track/5hRI60ilqsZnXHhdLVq0r4",
+      "title": "Weit entfernt",
+      "artist": "Lezzeno",
+      "role": "Mix & Master"
+    }
+  ]
+}

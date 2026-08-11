@@ -1,0 +1,104 @@
+# Konfiguration der Redaktionsoberflaeche (Sveltia CMS, Decap-kompatibel).
+#
+# Erreichbar unter /admin. Gespeichert wird nicht in eine Datenbank, sondern
+# direkt als Commit nach src/data/works.json — Cloudflare Pages baut daraufhin
+# automatisch neu. Es gibt also keinen Server, der ausfallen oder gehackt
+# werden kann, und jede Aenderung ist in der Git-Historie nachvollziehbar.
+
+backend:
+  name: github
+  # ANPASSEN: dein GitHub-Nutzername und der Repository-Name.
+  repo: DEIN-GITHUB-NAME/dani
+  branch: main
+  # Ohne base_url meldet man sich mit einem persoenlichen Zugriffstoken an
+  # ("Sign In with Token"). Fuer den bequemeren Login per GitHub-Button hier
+  # die URL eines eigenen OAuth-Clients eintragen, siehe README.
+  # base_url: https://auth.deine-domain.de
+
+# Hoerproben landen hier. Der erste Pfad ist die Ablage im Repository,
+# der zweite die Adresse im fertigen Build.
+media_folder: public/audio
+public_folder: /audio
+
+collections:
+  - name: referenzen
+    label: Referenzen
+    files:
+      - name: works
+        label: Songs
+        file: src/data/works.json
+        format: json
+        description: >
+          Cover, Titel und Player holt die Seite automatisch von Spotify.
+          Du brauchst nur den Songlink einzufuegen.
+        fields:
+          - name: works
+            label: Songs
+            label_singular: Song
+            widget: list
+            # Zusammengeklappt sieht man so direkt, welcher Song gemeint ist.
+            summary: '{{fields.title}} — {{fields.artist}}'
+            fields:
+              - name: url
+                label: Spotify-Link
+                widget: string
+                hint: >
+                  In Spotify auf die drei Punkte neben dem Song → Teilen →
+                  Songlink kopieren. Alben und Playlists funktionieren auch.
+                pattern:
+                  - '^(https://open\.spotify\.com/|spotify:)'
+                  - 'Das sieht nicht nach einem Spotify-Link aus.'
+
+              - name: title
+                label: Titel
+                widget: string
+                hint: >
+                  Wird normalerweise von Spotify ueberschrieben. Nur sichtbar,
+                  falls Spotify mal nicht antwortet.
+
+              - name: artist
+                label: Kuenstler
+                widget: string
+                default: Lezzeno
+
+              - name: role
+                label: Deine Arbeit daran
+                widget: select
+                default: Mix & Master
+                options:
+                  - Mix & Master
+                  - Mixing
+                  - Mastering
+                  - Produktion
+                hint: >
+                  Steht als Badge auf der Karte und bestimmt die Filter
+                  oberhalb der Referenzen.
+
+              - name: year
+                label: Jahr
+                widget: number
+                required: false
+                value_type: int
+                min: 1990
+                max: 2100
+
+              - name: featured
+                label: Hervorheben
+                widget: boolean
+                required: false
+                default: false
+                hint: >
+                  Zeigt den Song doppelt so gross im Raster. Am besten bei
+                  hoechstens zwei Songs aktivieren.
+
+              - name: audio
+                label: Hoerprobe (MP3)
+                widget: file
+                required: false
+                media_folder: /public/audio
+                public_folder: /audio
+                hint: >
+                  Optional, aber empfohlen: Mit eigener Hoerprobe startet der
+                  Song mit einem Klick. Ohne sie muss der Besucher im
+                  Spotify-Player unten noch einmal auf Play druecken.
+                  20–30 Sekunden als MP3 reichen.
