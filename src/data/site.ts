@@ -11,7 +11,7 @@ export const site = {
   role: 'Mixing & Mastering Engineer',
   location: 'Remote weltweit', // <-- ANPASSEN (z.B. "Konstanz, DE — remote weltweit")
 
-  email: 'booking@lezzeno.com', // <-- ANPASSEN
+  email: 'prodbylzn@gmail.com',
   // `as string`, damit TypeScript den leeren Platzhalter nicht als
   // "immer leer" festschreibt und der Code dahinter erreichbar bleibt.
   phone: '' as string, // optional, leer lassen blendet die Zeile aus
@@ -21,10 +21,25 @@ export const site = {
   /**
    * Formular-Versand ohne eigenen Server.
    * Leer lassen -> das Kontaktformular öffnet stattdessen eine vorausgefüllte E-Mail.
-   * Sobald hier ein Endpoint steht (z.B. Formspree: https://formspree.io/f/xxxxxxx),
-   * wird direkt von der Seite aus versendet.
+   * Sobald hier ein Endpoint steht, wird direkt von der Seite aus versendet.
+   *
+   * Eingerichtet für Web3Forms (kostenlos, kein Account nötig):
+   *   1. Auf https://web3forms.com die Empfänger-Adresse eintragen
+   *   2. Access Key kommt per Mail -> unten bei `formAccessKey` einsetzen
+   *   3. Hier die Zeile auf 'https://api.web3forms.com/submit' setzen
+   *
+   * Anderer Anbieter? Dann muss der Absatz "Über das Kontaktformular" in
+   * `src/components/Legal.tsx` mitgezogen werden — dort steht der Name.
    */
-  formEndpoint: '' as string,
+  formEndpoint: 'https://api.web3forms.com/submit' as string,
+
+  /**
+   * Nur für Web3Forms: der per Mail zugeschickte Access Key.
+   * Der Key ist kein Geheimnis — er steht bei jedem Web3Forms-Formular im
+   * Quelltext der Seite und erlaubt ausschließlich das Senden an die dort
+   * hinterlegte Adresse. Bei anderen Anbietern bleibt das Feld leer.
+   */
+  formAccessKey: 'b8d5a608-1398-4e95-95b4-6aa3a977d230' as string,
 
   socials: [
     { label: 'Instagram', href: 'https://instagram.com/lez_zeno' },

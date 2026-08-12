@@ -22,6 +22,8 @@ export function Contact() {
     if (data.get('website')) return
 
     const payload = Object.fromEntries(data.entries()) as Record<string, string>
+    // Die Spam-Falle ist ausgewertet und hat in der Benachrichtigungsmail nichts zu suchen.
+    delete payload.website
 
     // Ohne konfigurierten Endpoint: vorausgefüllte E-Mail öffnen.
     if (!site.formEndpoint) {
@@ -46,6 +48,11 @@ export function Contact() {
 
     setStatus('sending')
     setError('')
+
+    // Web3Forms erwartet den Access Key im Body und nutzt `subject` als
+    // Betreff der Benachrichtigungsmail. Andere Anbieter ignorieren beides.
+    if (site.formAccessKey) payload.access_key = site.formAccessKey
+    payload.subject = `Anfrage ${payload.service} — ${payload.name}`
 
     try {
       const response = await fetch(site.formEndpoint, {

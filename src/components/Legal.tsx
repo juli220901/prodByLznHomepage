@@ -214,15 +214,29 @@ export function Datenschutz() {
           erforderlich sind und keine gesetzlichen Aufbewahrungsfristen entgegenstehen.
         </p>
 
+        {/*
+          Der Anbieter muss namentlich genannt werden — "ein externer Dienstleister"
+          genügt der DSGVO nicht. Wer den Formular-Anbieter wechselt, muss diesen
+          Absatz mitziehen (siehe Kommentar bei `formEndpoint` in src/data/site.ts).
+        */}
         {site.formEndpoint && (
           <>
             <h3>Über das Kontaktformular</h3>
             <p>
-              Für den Versand des Kontaktformulars nutzen wir einen externen Dienstleister, der die
-              eingegebenen Daten in unserem Auftrag entgegennimmt und als E-Mail an uns weiterleitet.
-              Übermittelt werden die von Ihnen ausgefüllten Formularfelder sowie Ihre IP-Adresse.
-              Der Dienstleister verarbeitet die Daten ausschließlich zur Zustellung Ihrer Nachricht.
-              Rechtsgrundlage ist Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO.
+              Für den Versand des Kontaktformulars nutzen wir den Dienst Web3Forms (
+              <a href="https://web3forms.com" target="_blank" rel="noreferrer">
+                web3forms.com
+              </a>
+              ). Der Anbieter nimmt die eingegebenen Daten in unserem Auftrag entgegen und leitet
+              sie als E-Mail an uns weiter. Übermittelt werden die von Ihnen ausgefüllten
+              Formularfelder sowie Ihre IP-Adresse. Der Anbieter verarbeitet die Daten
+              ausschließlich zur Zustellung Ihrer Nachricht und speichert die Inhalte nach eigenen
+              Angaben nicht dauerhaft. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO.
+              Einzelheiten finden Sie in der Datenschutzerklärung des Anbieters.
+            </p>
+            <p>
+              Wenn Sie diese Übermittlung vermeiden möchten, erreichen Sie uns jederzeit direkt per
+              E-Mail an {site.email}.
             </p>
           </>
         )}
