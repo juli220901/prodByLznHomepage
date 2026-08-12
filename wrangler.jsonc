@@ -10,6 +10,17 @@
   "main": "worker/index.ts",
   "compatibility_date": "2026-08-01",
 
+  // Die eigenen Adressen der Seite. `custom_domain` heißt: Cloudflare legt den
+  // noetigen DNS-Eintrag selbst an und stellt das Zertifikat aus, man muss in
+  // der DNS-Verwaltung nichts von Hand eintragen. Voraussetzung ist, dass die
+  // Domain als Zone im selben Konto liegt — bei prodbylzn.com ist das der Fall.
+  // Wichtig: fuer diese Namen darf vorher KEIN eigener DNS-Eintrag bestehen,
+  // sonst verweigert wrangler das Anlegen.
+  "routes": [
+    { "pattern": "prodbylzn.com", "custom_domain": true },
+    { "pattern": "www.prodbylzn.com", "custom_domain": true }
+  ],
+
   "assets": {
     // Das Ergebnis von `npm run build`.
     "directory": "./dist",
