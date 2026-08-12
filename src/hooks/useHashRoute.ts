@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /**
  * Minimaler Router über den URL-Hash.
@@ -15,13 +15,24 @@ export function useHashRoute<T extends string>(routes: readonly T[]): T | null {
   }
 
   const [route, setRoute] = useState<T | null>(read)
+  const letzte = useRef<T | null>(route)
 
   useEffect(() => {
     const onChange = () => {
-      setRoute(read)
-      // Beim Wechsel auf eine Unterseite oben anfangen — sonst behält der
-      // Browser die Scrollposition der Hauptseite bei.
-      window.scrollTo({ top: 0 })
+      const naechste = read()
+      setRoute(naechste)
+
+      // Nur beim echten Seitenwechsel oben anfangen — sonst behält der Browser
+      // die Scrollposition der Hauptseite bei.
+      //
+      // Wichtig: Ankersprünge wie #works oder #process lösen dasselbe Ereignis
+      // aus. Würde hier auch dann gescrollt, bräche dieser Scroll den Sprung
+      // des Browsers ab (html hat scroll-behavior: smooth) und die Seite ginge
+      // bei jedem Klick in der Navigation wieder nach oben.
+      if (naechste !== letzte.current) {
+        letzte.current = naechste
+        window.scrollTo({ top: 0 })
+      }
     }
 
     window.addEventListener('hashchange', onChange)
