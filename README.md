@@ -6,6 +6,23 @@ Cloudflare Worker holt Cover und Titel serverseitig über den offenen
 oEmbed-Endpoint von Spotify, siehe [`src/lib/spotify.ts`](src/lib/spotify.ts)
 und [`worker/index.ts`](worker/index.ts).
 
+<p align="center">
+  <a href="https://prodbylzn.com"><img src="docs/screenshots/desktop.jpg" alt="Startseite von prodbylzn.com" width="72%"></a>
+  <img src="docs/screenshots/mobile.jpg" alt="Startseite in der Handy-Ansicht" width="24%">
+</p>
+
+<details>
+<summary><b>Weitere Ansichten</b>: Referenzen und Preise</summary>
+<br>
+
+![Referenzen mit Covern, die live von Spotify geladen werden](docs/screenshots/works.jpg)
+
+![Leistungen und Preise](docs/screenshots/services.jpg)
+
+</details>
+
+## Entwicklung
+
 ```bash
 npm install
 npm run dev      # Entwicklung (Port 5173)
