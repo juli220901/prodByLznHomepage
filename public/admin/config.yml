@@ -1,7 +1,7 @@
 # Konfiguration der Redaktionsoberflaeche (Sveltia CMS, Decap-kompatibel).
 #
 # Erreichbar unter /admin. Gespeichert wird nicht in eine Datenbank, sondern
-# direkt als Commit nach src/data/works.json — Cloudflare Pages baut daraufhin
+# direkt als Commit nach src/data/works.json — Cloudflare (Workers Builds) baut daraufhin
 # automatisch neu. Es gibt also keinen Server, der ausfallen oder gehackt
 # werden kann, und jede Aenderung ist in der Git-Historie nachvollziehbar.
 

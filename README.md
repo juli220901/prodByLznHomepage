@@ -1,8 +1,10 @@
 # Lezzeno — Mixing & Mastering
 
-Statische Portfolio-Seite (React 19 + Vite + Tailwind 4). Kein Backend: Cover,
-Titel und der Player kommen zur Laufzeit über den offenen oEmbed-Endpoint von
-Spotify, siehe [`src/lib/spotify.ts`](src/lib/spotify.ts).
+Portfolio-Seite (React 19 + Vite + Tailwind 4), live unter
+[prodbylzn.com](https://prodbylzn.com). Die Seite ist statisch. Nur ein kleiner
+Cloudflare Worker holt Cover und Titel serverseitig über den offenen
+oEmbed-Endpoint von Spotify, siehe [`src/lib/spotify.ts`](src/lib/spotify.ts)
+und [`worker/index.ts`](worker/index.ts).
 
 ```bash
 npm install
@@ -40,21 +42,31 @@ von `name` muss exakt dem bestehenden Worker in Cloudflare entsprechen.
 
 Die Anleitung für Dani liegt in [`ANLEITUNG.md`](ANLEITUNG.md).
 
-## Deployment — Cloudflare Pages
+## Deployment — Cloudflare Workers
 
-Statisches Hosting genügt, ein Server wird nicht gebraucht. Cloudflare Pages ist
-kostenlos, ohne Traffic-Limit, und baut bei jedem Push automatisch neu — Letzteres
-ist die Voraussetzung dafür, dass das CMS funktioniert.
+Die Seite läuft als Cloudflare Worker mit Static Assets (`prodbylznhomepage`),
+erreichbar unter [prodbylzn.com](https://prodbylzn.com) und `www.prodbylzn.com`.
+Der Worker liefert die gebauten Dateien aus `dist/` direkt aus und wird nur für
+`/api/*` (den Spotify-Proxy) selbst ausgeführt. Alle übrigen Adressen kosten
+keine Worker-Laufzeit.
 
-1. Repository auf GitHub anlegen und pushen.
-2. In Cloudflare unter Workers & Pages ein Pages-Projekt mit dem Repo verbinden.
-3. Build-Command `npm run build`, Output-Verzeichnis `dist`.
-4. Domain unter Custom domains hinzufügen. Am einfachsten mit den Nameservern des
-   Registrars auf Cloudflare umgestellt — dann funktioniert auch die Domain ohne
-   `www` direkt. HTTPS wird automatisch eingerichtet.
+Gebaut und deployt wird über **Workers Builds**: Das Repo ist mit dem Worker
+verbunden, und jeder Push auf `main` löst `npm run build` und anschließend
+`wrangler deploy` aus. Darauf baut das CMS auf, denn jede gespeicherte Änderung
+ist ein Commit und damit automatisch ein neues Deployment. Den Status zeigt der
+Check „Workers Builds“ am Commit oder das Cloudflare-Dashboard unter
+Workers & Pages → `prodbylznhomepage` → Builds.
 
-Die Domain kann bei einem beliebigen Registrar liegen (INWX, Netcup, Strato).
-Ein Hosting-Paket bei Strato oder IONOS wird daneben **nicht** benötigt.
+Die komplette Konfiguration steht in [`wrangler.jsonc`](wrangler.jsonc):
+
+- `routes` legt beide Domains als Custom Domains an. DNS-Eintrag und Zertifikat
+  erstellt Cloudflare selbst, weil die Zone `prodbylzn.com` im selben Konto liegt.
+- `assets.not_found_handling: single-page-application` liefert für unbekannte
+  Pfade die Startseite statt einer 404 aus.
+- `assets.run_worker_first: ["/api/*"]` schickt nur API-Aufrufe an den Worker.
+
+Manuell deployen geht mit `npm run build && npx wrangler deploy`. Im
+Normalbetrieb ist das nicht nötig.
 
 ## Redaktionsoberfläche (`/admin`)
 
